@@ -22,8 +22,8 @@
             <tr>
                 <td class="col-subject">{{ schedule.subject_name }}</td>
                 <td class="col-code">{{ schedule.subject_code }}</td>
-                <td class="col-building">{{ schedule.building }}</td>
-                <td class="col-room">{{ schedule.room }}</td>
+                <td class="col-building">{{ schedule.room.building.building_name }}</td>
+                <td class="col-room">{{ schedule.room.room_number }}</td>
                 <td class="col-day">{{ schedule.get_day_of_week_display }}</td>
                 <td class="col-time">{{ schedule.start_time|time:"h:i A" }}</td>
                 <td class="col-time">{{ schedule.end_time|time:"h:i A" }}</td>
