@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create Schedule | CampusConnect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/schedules/create_schedule.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="schedule-container">
+
+    <a href="{% url 'schedule_list' %}" class="back-button">
+        &larr; Back to Schedule List
+    </a>
+
+    <h2>Your Class Schedules</h2>
+    <p>Here are your currently saved schedules.</p>
+
+    <div class="schedule-table-wrapper">
+        {% include "schedules/schedule_table.html" %}
+    </div>
+
+    <hr>
+
+    <h2>Create Your Schedule</h2>
+    <p>Add your class information below.</p>
+    
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div
+            class="alert alert-{{ message.tags }}"
+            role="alert"
+            {% if 'error' in message.tags %}
+            style="color: red;"
+            {% elif 'success' in message.tags %}
+            style="color: green;"
+            {% endif %}
+        >
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div id="schedule-forms">
+
+            <div class="schedule-form">
+
+                <h3>Class Schedule 1</h3>
+
+                <label>Subject Name</label>
+                <input type="text" name="subject_name" required>
+
+                <label>Subject Code</label>
+                <input type="text" name="subject_code" required>
+
+                <div class="schedule-entry">
+
+                    <div>
+                        <label>Building</label>
+
+                        <select name="building" class="building-select" required>
+                            <option value="">Select Building</option>
+
+                            {% for building in buildings %}
+                                <option value="{{ building.id }}">
+                                    {{ building.building_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Room</label>
+
+                        <select name="room" class="room-select" required disabled>
+                            <option value="">Select Building First</option>
+
+                            {% for room in rooms %}
+                                <option value="{{ room.id }}"
+                                        data-building="{{ room.building_id }}">
+                                    {{ room.room_number }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                </div>
+
+                <label>Day</label>
+                <select name="day_of_week" required>
+                    <option value="">Select a day</option>
+                    <option value="MON">Monday</option>
+                    <option value="TUE">Tuesday</option>
+                    <option value="WED">Wednesday</option>
+                    <option value="THU">Thursday</option>
+                    <option value="FRI">Friday</option>
+                    <option value="SAT">Saturday</option>
+                    <option value="SUN">Sunday</option>
+                </select>
+
+                <label>Start Time</label>
+                <input type="time" name="start_time" step="60"  required>
+
+                <label>End Time</label>
+                <input type="time" name="end_time" step="60"  required>
+
+            </div>
+
+        </div>
+
+        <button type="button" id="add-schedule">
+            + Add Schedule
+        </button>
+
+        <button type="submit">
+            Complete
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+    const scheduleForms = document.getElementById('schedule-forms');
+    const addButton = document.getElementById('add-schedule');
+
+    function setupBuildingRoomDropdown(scheduleForm) {
+
+        const buildingSelect = scheduleForm.querySelector('.building-select');
+        const roomSelect = scheduleForm.querySelector('.room-select');
+
+        function filterRooms() {
+
+            const selectedBuilding = buildingSelect.value;
+
+            roomSelect.value = '';
+            roomSelect.disabled = !selectedBuilding;
+
+            roomSelect.options[0].text = selectedBuilding
+                ? 'Select Room'
+                : 'Select Building First';
+
+            const roomOptions = roomSelect.querySelectorAll(
+                'option[data-building]'
+            );
+
+            roomOptions.forEach(option => {
+                option.hidden = option.dataset.building !== selectedBuilding;
+            });
+        }
+
+        buildingSelect.addEventListener('change', filterRooms);
+
+        filterRooms();
+    }
+
+    document.querySelectorAll('.schedule-form').forEach(form => {
+        setupBuildingRoomDropdown(form);
+    });
+
+    addButton.addEventListener('click', function () {
+
+        const originalForm = document.querySelector('.schedule-form');
+        const newForm = originalForm.cloneNode(true);
+
+        const scheduleCount = scheduleForms.children.length + 1;
+
+        newForm.querySelector('h3').textContent =
+            `Class Schedule ${scheduleCount}`;
+
+        newForm.querySelectorAll('input').forEach(input => {
+            input.value = '';
+        });
+
+        newForm.querySelectorAll('select').forEach(select => {
+            select.selectedIndex = 0;
+        });
+
+        const roomSelect = newForm.querySelector('.room-select');
+        roomSelect.disabled = true;
+        roomSelect.options[0].text = 'Select Building First';
+
+        scheduleForms.appendChild(newForm);
+
+        setupBuildingRoomDropdown(newForm);
+
+    });
+</script>
+
+{% endblock %}

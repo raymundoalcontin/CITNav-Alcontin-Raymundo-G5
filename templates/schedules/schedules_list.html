@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Schedules | CampusConnect{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/schedules/schedules_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="schedule-container">
+
+    <h2>My Schedules</h2>
+
+    {% if schedules %}
+        {% include "schedules/schedule_table.html" %}
+    {% else %}
+        <p>You don't have any schedules yet.</p>
+    {% endif %}
+
+    <a href="{% url 'create_schedule' %}" class="create-schedule-button">
+        <span class="btn-icon">+</span>
+        <span>Create a Schedule</span>
+    </a>
+
+</div>
+
+{% endblock %}
