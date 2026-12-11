@@ -1,6 +1,6 @@
+
 {% extends "base.html" %}
 {% load static %}
-
 
 {% block title %}My Schedules | CampusConnect{% endblock %}
 
@@ -12,16 +12,35 @@
 
 <div class="schedule-container">
 
-
     <a href="{% url 'dashboard' %}" class="back-button">
         &larr; Back to Home
     </a>
 
-
     <h2>My Schedules</h2>
+    <p>Here are your weekly class schedules.</p>
 
-    {% if schedules %}
-        {% include "schedules/schedule_table.html" %}
+    {% if grouped_schedules %}
+
+        <div class="weekly-schedules">
+
+            {% for group in grouped_schedules %}
+
+                <div class="schedule-day">
+
+                    <h3 class="day-heading">
+                        {{ group.day }}
+                    </h3>
+
+                    <div class="schedule-table-wrapper">
+                        {% include "schedules/schedule_table.html" with schedules=group.schedules %}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
     {% else %}
         <p>You don't have any schedules yet.</p>
     {% endif %}

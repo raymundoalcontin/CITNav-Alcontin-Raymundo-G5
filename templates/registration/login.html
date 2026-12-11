@@ -1,10 +1,11 @@
+
 {% extends "base.html" %}
 {% load static %}
 
 {% block title %}Log In | CampusConnect{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/registration/login.css' %}">
+<link rel="stylesheet" href="{% static 'css/registration/login.css' %}?v=2">
 {% endblock %}
 
 {% block content %}
@@ -24,6 +25,16 @@
 
             <button type="submit" class="login-button">
                 Log In
+            </button>
+        </form>
+
+        <div class="login-divider">
+            <span>OR</span>
+        </div>
+
+        <form action="{% url 'campus_map_guest' %}" method="GET">
+            <button type="submit" class="use-map-button">
+                Use Campus Map
             </button>
         </form>
 

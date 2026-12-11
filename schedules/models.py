@@ -5,6 +5,7 @@ from django.conf import settings
 
 class Building(models.Model):
 
+
     building_name = models.CharField(
         max_length=100,
         unique=True

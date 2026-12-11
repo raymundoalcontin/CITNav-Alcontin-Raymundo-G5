@@ -37,3 +37,29 @@
         box-sizing: border-box;
     }
 }
+.weekly-schedules {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.schedule-day {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.day-heading {
+    background: #142F52;
+    color: white;
+    padding: 15px 20px;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.schedule-table-wrapper {
+    padding: 15px;
+}
