@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 {% load static %}
 
@@ -26,7 +25,7 @@
         {% if select_location %}
             <div class="location-selection">
                 <h3>Select Starting Location</h3>
-                <p>Click anywhere on the campus map to mark where you are currently located.</p>
+                <p>Click anywhere on the campus map to mark your starting location.</p>
 
                 <form method="POST" id="location-form">
                     {% csrf_token %}
@@ -45,7 +44,6 @@
 
             <div class="destination-card">
                 <div class="card-heading">
-                    <span class="card-icon">📍</span>
                     <div>
                         <span class="small-label">YOUR DESTINATION</span>
                         <h2>{{ schedule.room.building.building_name }}</h2>
@@ -94,22 +92,16 @@
                     <div class="navigation-stats">
 
                         <div class="stat-box">
-                            <span class="stat-icon">🚶</span>
                             <strong>4 min</strong>
                             <span>Estimated Walk</span>
                         </div>
 
                         <div class="stat-box">
-                            <span class="stat-icon">📏</span>
                             <strong>250 m</strong>
                             <span>Distance</span>
                         </div>
 
                     </div>
-
-                    <p class="estimate-note">
-                        Illustrative estimates for the navigation preview.
-                    </p>
 
                     <div class="route-overview">
 
@@ -141,7 +133,7 @@
                 </div>
 
                 <p class="location-confirmed">
-                    ✓ Starting location confirmed!
+                    Starting location confirmed.
                 </p>
 
             {% endif %}
@@ -172,7 +164,7 @@
 
                 <img
                     src="{% static 'images/CITU_MAP.png' %}"
-                    alt="CITU Campus Map"
+                    alt="CIT-U Campus Map"
                     class="campus-map-image"
                 >
 
@@ -340,13 +332,8 @@
 .card-heading {
     display: flex;
     align-items: center;
-    gap: 12px;
     padding-bottom: 15px;
     border-bottom: 1px solid #dbe4ec;
-}
-
-.card-icon {
-    font-size: 25px;
 }
 
 .small-label,
@@ -419,10 +406,6 @@
     border-radius: 10px;
 }
 
-.stat-icon {
-    font-size: 22px;
-}
-
 .stat-box strong {
     color: #4a101d;
     font-size: 23px;
@@ -433,16 +416,10 @@
     font-size: 12px;
 }
 
-.estimate-note {
-    margin: 12px 0 20px;
-    color: #8290a3;
-    font-size: 11px;
-    text-align: center;
-}
-
 /* ROUTE OVERVIEW */
 
 .route-overview {
+    margin-top: 20px;
     padding-top: 17px;
     border-top: 1px solid #dbe4ec;
 }
@@ -829,75 +806,75 @@
 </style>
 
 <script>
-    document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-        const mapWrapper = document.getElementById("campus-map-wrapper");
+    const mapWrapper = document.getElementById("campus-map-wrapper");
 
-        if (!mapWrapper) return;
+    if (!mapWrapper) return;
 
-        const buildingMarkers = document.querySelectorAll(".campus-building-pin");
+    const buildingMarkers = document.querySelectorAll(".campus-building-pin");
 
-        buildingMarkers.forEach(function (marker) {
+    buildingMarkers.forEach(function (marker) {
 
-            const x = parseFloat(marker.dataset.x);
-            const y = parseFloat(marker.dataset.y);
+        const x = parseFloat(marker.dataset.x);
+        const y = parseFloat(marker.dataset.y);
 
-            if (!Number.isNaN(x) && !Number.isNaN(y)) {
-                marker.style.left = x + "%";
-                marker.style.top = y + "%";
-            }
-
-        });
-
-        const startingPin = document.getElementById("starting-pin");
-
-        if (startingPin && startingPin.dataset.x && startingPin.dataset.y) {
-
-            const startX = parseFloat(startingPin.dataset.x);
-            const startY = parseFloat(startingPin.dataset.y);
-
-            if (!Number.isNaN(startX) && !Number.isNaN(startY)) {
-                startingPin.style.left = startX + "%";
-                startingPin.style.top = startY + "%";
-            }
-
-        }
-
-        const locationForm = document.getElementById("location-form");
-
-        if (locationForm) {
-
-            const startXInput = document.getElementById("start-x");
-            const startYInput = document.getElementById("start-y");
-            const confirmButton = document.getElementById("confirm-location");
-
-            mapWrapper.addEventListener("click", function (event) {
-
-                if (event.target.closest(".campus-building-label")) return;
-
-                const rect = mapWrapper.getBoundingClientRect();
-
-                const x = ((event.clientX - rect.left) / rect.width) * 100;
-                const y = ((event.clientY - rect.top) / rect.height) * 100;
-
-                if (x < 0 || x > 100 || y < 0 || y > 100) {
-                    return;
-                }
-
-                startingPin.style.display = "block";
-                startingPin.style.left = x + "%";
-                startingPin.style.top = y + "%";
-
-                startXInput.value = x.toFixed(2);
-                startYInput.value = y.toFixed(2);
-
-                confirmButton.disabled = false;
-
-            });
-
+        if (!Number.isNaN(x) && !Number.isNaN(y)) {
+            marker.style.left = x + "%";
+            marker.style.top = y + "%";
         }
 
     });
+
+    const startingPin = document.getElementById("starting-pin");
+
+    if (startingPin && startingPin.dataset.x && startingPin.dataset.y) {
+
+        const startX = parseFloat(startingPin.dataset.x);
+        const startY = parseFloat(startingPin.dataset.y);
+
+        if (!Number.isNaN(startX) && !Number.isNaN(startY)) {
+            startingPin.style.left = startX + "%";
+            startingPin.style.top = startY + "%";
+        }
+
+    }
+
+    const locationForm = document.getElementById("location-form");
+
+    if (locationForm) {
+
+        const startXInput = document.getElementById("start-x");
+        const startYInput = document.getElementById("start-y");
+        const confirmButton = document.getElementById("confirm-location");
+
+        mapWrapper.addEventListener("click", function (event) {
+
+            if (event.target.closest(".campus-building-label")) return;
+
+            const rect = mapWrapper.getBoundingClientRect();
+
+            const x = ((event.clientX - rect.left) / rect.width) * 100;
+            const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+            if (x < 0 || x > 100 || y < 0 || y > 100) {
+                return;
+            }
+
+            startingPin.style.display = "block";
+            startingPin.style.left = x + "%";
+            startingPin.style.top = y + "%";
+
+            startXInput.value = x.toFixed(2);
+            startYInput.value = y.toFixed(2);
+
+            confirmButton.disabled = false;
+
+        });
+
+    }
+
+});
 </script>
 
 {% endblock %}
