@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
+
 {% block title %}My Schedules | CampusConnect{% endblock %}
 
 {% block extra_css %}
@@ -10,6 +11,12 @@
 {% block content %}
 
 <div class="schedule-container">
+
+
+    <a href="{% url 'dashboard' %}" class="back-button">
+        &larr; Back to Home
+    </a>
+
 
     <h2>My Schedules</h2>
 

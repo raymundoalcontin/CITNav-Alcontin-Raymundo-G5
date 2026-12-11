@@ -1,0 +1,820 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="campus-layout">
+
+    <div class="campus-sidebar">
+
+        <a href="{% url 'schedule_list' %}" class="back-button">
+            &larr; Back to My Schedules
+        </a>
+
+        <h1>Campus Navigation</h1>
+        <p class="page-subtitle">Find your way around CIT-U campus.</p>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p class="error-message">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if select_location %}
+            <div class="location-selection">
+                <h3>Select Starting Location</h3>
+                <p>Click anywhere on the campus map to mark where you are currently located.</p>
+
+                <form method="POST" id="location-form">
+                    {% csrf_token %}
+
+                    <input type="hidden" name="start_x" id="start-x">
+                    <input type="hidden" name="start_y" id="start-y">
+
+                    <button type="submit" id="confirm-location" disabled>
+                        Confirm Location
+                    </button>
+                </form>
+            </div>
+        {% endif %}
+
+        {% if schedule %}
+
+            <div class="destination-card">
+                <div class="card-heading">
+                    <span class="card-icon">📍</span>
+                    <div>
+                        <span class="small-label">YOUR DESTINATION</span>
+                        <h2>{{ schedule.room.building.building_name }}</h2>
+                    </div>
+                </div>
+
+                <div class="destination-info">
+                    <div>
+                        <span>Subject</span>
+                        <strong>{{ schedule.subject_name }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Subject Code</span>
+                        <strong>{{ schedule.subject_code }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Room</span>
+                        <strong>{{ schedule.room.room_number }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Schedule</span>
+                        <strong>{{ schedule.get_day_of_week_display }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Class Starts</span>
+                        <strong>{{ schedule.start_time|time:"h:i A" }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Class Ends</span>
+                        <strong>{{ schedule.end_time|time:"h:i A" }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            {% if location_selected %}
+
+                <div class="navigation-card">
+
+                    <h3>Walking Information</h3>
+
+                    <div class="navigation-stats">
+
+                        <div class="stat-box">
+                            <span class="stat-icon">🚶</span>
+                            <strong>4 min</strong>
+                            <span>Estimated Walk</span>
+                        </div>
+
+                        <div class="stat-box">
+                            <span class="stat-icon">📏</span>
+                            <strong>250 m</strong>
+                            <span>Distance</span>
+                        </div>
+
+                    </div>
+
+                    <p class="estimate-note">
+                        Illustrative estimates for the navigation preview.
+                    </p>
+
+                    <div class="route-overview">
+
+                        <h3>Route Overview</h3>
+
+                        <div class="route-point">
+                            <span class="route-dot start-dot"></span>
+                            <div>
+                                <span class="route-label">STARTING LOCATION</span>
+                                <strong>Selected location on map</strong>
+                            </div>
+                        </div>
+
+                        <div class="route-line"></div>
+
+                        <div class="route-point">
+                            <span class="route-dot end-dot"></span>
+                            <div>
+                                <span class="route-label">DESTINATION</span>
+                                <strong>{{ schedule.room.building.building_name }}</strong>
+                                <span class="room-label">
+                                    Room {{ schedule.room.room_number }}
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="location-confirmed">
+                    ✓ Starting location confirmed!
+                </p>
+
+            {% endif %}
+
+        {% else %}
+
+            <div class="empty-card">
+                <h3>Campus Map</h3>
+                <p>Select a scheduled class to view its campus location and navigation information.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="map-section">
+
+        <div class="map-heading">
+            <div>
+                <h2>Campus Map</h2>
+                <p>View building locations and your selected route.</p>
+            </div>
+        </div>
+
+        <div class="map-container">
+
+            <div class="campus-map-wrapper {% if select_location %}selecting-location{% endif %}" id="campus-map-wrapper">
+
+                <img
+                    src="{% static 'images/CITU_MAP.png' %}"
+                    alt="CITU Campus Map"
+                    class="campus-map-image"
+                >
+
+                {% if selected_building %}
+
+                    <div
+                        class="campus-building-pin"
+                        data-x="{{ selected_building.map_x }}"
+                        data-y="{{ selected_building.map_y }}"
+                        title="{{ selected_building.building_name }}"
+                    >
+                        <span class="campus-building-label">
+                            {{ selected_building.map_label|default:selected_building.building_name }}
+                        </span>
+                    </div>
+
+                {% else %}
+
+                    {% for building in buildings %}
+                        <div
+                            class="campus-building-pin"
+                            data-x="{{ building.map_x }}"
+                            data-y="{{ building.map_y }}"
+                            title="{{ building.building_name }}"
+                        >
+                            <span class="campus-building-label">
+                                {{ building.map_label|default:building.building_name }}
+                            </span>
+                        </div>
+                    {% endfor %}
+
+                {% endif %}
+
+                {% if location_selected %}
+
+                    <div
+                        class="campus-start-pin"
+                        id="starting-pin"
+                        data-x="{{ start_x }}"
+                        data-y="{{ start_y }}"
+                    >
+                        <span class="campus-start-label">START</span>
+                    </div>
+
+                {% elif select_location %}
+
+                    <div
+                        class="campus-start-pin"
+                        id="starting-pin"
+                        style="display: none;"
+                    >
+                        <span class="campus-start-label">START</span>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="map-legend">
+            <div>
+                <span class="legend-dot start-legend"></span>
+                Starting Location
+            </div>
+
+            <div>
+                <span class="legend-dot destination-legend"></span>
+                Destination
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+    .campus-layout {
+        display: flex;
+        align-items: flex-start;
+        gap: 30px;
+        width: 100%;
+        padding: 25px;
+        box-sizing: border-box;
+    }
+
+    .campus-sidebar {
+        width: 34%;
+        max-width: 430px;
+        flex-shrink: 0;
+    }
+
+    .campus-sidebar h1 {
+        font-size: 28px;
+        margin: 15px 0 5px;
+        color: #142F52;
+    }
+
+    .page-subtitle {
+        color: #718096;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .back-button {
+        display: inline-block;
+        margin-bottom: 10px;
+        padding: 9px 15px;
+        background-color: #142F52;
+        color: white;
+        text-decoration: none;
+        border-radius: 7px;
+        font-size: 13px;
+    }
+
+    .back-button:hover {
+        background-color: #1e4778;
+    }
+
+    .destination-card,
+    .navigation-card,
+    .location-selection,
+    .empty-card {
+        background: #f5f7fa;
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 18px;
+    }
+
+    .card-heading {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #dfe5ec;
+    }
+
+    .card-icon {
+        font-size: 25px;
+    }
+
+    .small-label,
+    .route-label {
+        display: block;
+        font-size: 10px;
+        font-weight: 700;
+        color: #8290a3;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+    }
+
+    .card-heading h2 {
+        margin: 0;
+        font-size: 20px;
+        color: #142F52;
+    }
+
+    .destination-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 12px;
+        margin-top: 18px;
+    }
+
+    .destination-info div {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 0;
+    }
+
+    .destination-info span {
+        color: #8290a3;
+        font-size: 12px;
+    }
+
+    .destination-info strong {
+        color: #27364b;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .navigation-card h3 {
+        margin: 0 0 16px;
+        font-size: 17px;
+        color: #142F52;
+    }
+
+    .navigation-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .stat-box {
+        background: white;
+        padding: 17px 10px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .stat-icon {
+        font-size: 22px;
+    }
+
+    .stat-box strong {
+        font-size: 23px;
+        color: #142F52;
+    }
+
+    .stat-box span:last-child {
+        font-size: 12px;
+        color: #718096;
+    }
+
+    .estimate-note {
+        font-size: 10px;
+        color: #8290a3;
+        text-align: center;
+        margin: 10px 0 20px;
+    }
+
+    .route-overview {
+        border-top: 1px solid #dfe5ec;
+        padding-top: 17px;
+    }
+
+    .route-overview h3 {
+        font-size: 15px;
+        margin-bottom: 18px;
+    }
+
+    .route-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .route-point div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .route-point strong {
+        font-size: 13px;
+        color: #27364b;
+    }
+
+    .room-label {
+        color: #718096;
+        font-size: 12px;
+    }
+
+    .route-dot {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        margin-top: 3px;
+        border: 3px solid white;
+        box-shadow: 0 0 0 1px #d0d8e2;
+    }
+
+    .start-dot {
+        background: #2563eb;
+    }
+
+    .end-dot {
+        background: #dc2626;
+    }
+
+    .route-line {
+        height: 22px;
+        width: 2px;
+        background: #cbd5e1;
+        margin: 3px 0 3px 8px;
+    }
+
+    .location-selection h3 {
+        margin-top: 0;
+        color: #142F52;
+    }
+
+    .location-selection p,
+    .empty-card p {
+        color: #718096;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    #confirm-location {
+        margin-top: 12px;
+        padding: 11px 16px;
+        width: 100%;
+        background: #142F52;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    #confirm-location:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .location-confirmed {
+        color: #15803d;
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 15px;
+    }
+
+    .map-section {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .map-heading {
+        margin-bottom: 15px;
+    }
+
+    .map-heading h2 {
+        color: #142F52;
+        margin: 0 0 5px;
+        font-size: 21px;
+    }
+
+    .map-heading p {
+        margin: 0;
+        color: #718096;
+        font-size: 13px;
+    }
+
+    .map-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        background: #f5f7fa;
+        padding: 10px;
+        border-radius: 12px;
+        box-sizing: border-box;
+    }
+
+    .campus-map-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 850px;
+    }
+
+    .campus-map-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 5px;
+    }
+
+    .campus-building-pin {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        background-color: red;
+        border: 2px solid white;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        box-sizing: border-box;
+        z-index: 10;
+    }
+
+    .campus-building-label {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: white;
+        color: black;
+        padding: 3px 7px;
+        border-radius: 4px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .campus-start-pin {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background-color: #2563eb;
+        border: 2px solid white;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        box-sizing: border-box;
+        z-index: 20;
+        pointer-events: none;
+    }
+
+    .campus-start-label {
+        position: absolute;
+        left: 22px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: #2563eb;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .selecting-location {
+        cursor: crosshair;
+    }
+
+    .map-legend {
+        display: flex;
+        gap: 22px;
+        padding: 14px 5px;
+        color: #718096;
+        font-size: 12px;
+    }
+
+    .map-legend div {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+
+    .start-legend {
+        background: #2563eb;
+    }
+
+    .destination-legend {
+        background: red;
+    }
+
+    .error-message {
+        color: red;
+        font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+
+        .campus-layout {
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .campus-sidebar {
+            width: 100%;
+            max-width: none;
+        }
+
+        .map-section {
+            width: 100%;
+        }
+
+    }
+
+    @media (max-width: 480px) {
+
+        .campus-layout {
+            padding: 12px;
+        }
+
+        .campus-sidebar h1 {
+            font-size: 23px;
+        }
+
+        .destination-card,
+        .navigation-card {
+            padding: 15px;
+        }
+
+        .campus-building-label {
+            font-size: 9px;
+            padding: 2px 4px;
+        }
+
+        .campus-start-label {
+            font-size: 9px;
+        }
+
+        .map-legend {
+            flex-wrap: wrap;
+        }
+
+    }
+
+    
+/* Desktop: fit everything within the screen */
+@media (min-width: 901px) {
+
+.campus-layout {
+    height: calc(100vh - 60px);
+    overflow: hidden;
+    align-items: stretch;
+    padding: 15px 25px;
+}
+
+.campus-sidebar {
+    max-height: 100%;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+.map-section {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.map-heading {
+    flex-shrink: 0;
+}
+
+.map-container {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 5px;
+}
+
+.campus-map-wrapper {
+    width: 100%;
+    max-width: 850px;
+    max-height: 100%;
+}
+
+.campus-map-image {
+    width: 100%;
+    max-height: calc(100vh - 190px);
+    object-fit: contain;
+}
+
+.map-legend {
+    flex-shrink: 0;
+}
+}
+
+/* Mobile: allow normal scrolling */
+@media (max-width: 900px) {
+
+.campus-layout {
+    height: auto;
+    overflow: visible;
+}
+
+.campus-sidebar {
+    max-height: none;
+    overflow: visible;
+}
+
+.campus-map-image {
+    max-height: none;
+}
+}
+
+
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const mapWrapper = document.getElementById("campus-map-wrapper");
+
+        if (!mapWrapper) return;
+
+        const buildingMarkers = document.querySelectorAll(".campus-building-pin");
+
+        buildingMarkers.forEach(function (marker) {
+
+            const x = parseFloat(marker.dataset.x);
+            const y = parseFloat(marker.dataset.y);
+
+            if (!Number.isNaN(x) && !Number.isNaN(y)) {
+                marker.style.left = x + "%";
+                marker.style.top = y + "%";
+            }
+
+        });
+
+        const startingPin = document.getElementById("starting-pin");
+
+        if (startingPin && startingPin.dataset.x && startingPin.dataset.y) {
+
+            const startX = parseFloat(startingPin.dataset.x);
+            const startY = parseFloat(startingPin.dataset.y);
+
+            if (!Number.isNaN(startX) && !Number.isNaN(startY)) {
+                startingPin.style.left = startX + "%";
+                startingPin.style.top = startY + "%";
+            }
+
+        }
+
+        const locationForm = document.getElementById("location-form");
+
+        if (locationForm) {
+
+            const startXInput = document.getElementById("start-x");
+            const startYInput = document.getElementById("start-y");
+            const confirmButton = document.getElementById("confirm-location");
+
+            mapWrapper.addEventListener("click", function (event) {
+
+                if (event.target.closest(".campus-building-label")) return;
+
+                const rect = mapWrapper.getBoundingClientRect();
+
+                const x = ((event.clientX - rect.left) / rect.width) * 100;
+                const y = ((event.clientY - rect.top) / rect.height) * 100;
+
+                if (x < 0 || x > 100 || y < 0 || y > 100) {
+                    return;
+                }
+
+                startingPin.style.display = "block";
+                startingPin.style.left = x + "%";
+                startingPin.style.top = y + "%";
+
+                startXInput.value = x.toFixed(2);
+                startYInput.value = y.toFixed(2);
+
+                confirmButton.disabled = false;
+
+            });
+
+        }
+
+    });
+</script>
+
+{% endblock %}

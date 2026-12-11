@@ -1,3 +1,4 @@
+
 from datetime import datetime
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -26,7 +27,7 @@ def create_schedule(request):
     if request.method == 'POST':
         subject_names = request.POST.getlist('subject_name')
         subject_codes = request.POST.getlist('subject_code')
-        room_ids = request.POST.getlist('room')
+        room_names = request.POST.getlist('room')
         building_ids = request.POST.getlist('building')
         days = request.POST.getlist('day_of_week')
         start_times = request.POST.getlist('start_time')
@@ -35,7 +36,7 @@ def create_schedule(request):
         field_lists = [
             subject_names,
             subject_codes,
-            room_ids,
+            room_names,
             building_ids,
             days,
             start_times,
@@ -50,71 +51,75 @@ def create_schedule(request):
 
             new_schedules = []
 
-            for i in range(len(subject_names)):
-                if not all([
-                    subject_names[i].strip(),
-                    subject_codes[i].strip(),
-                    room_ids[i],
-                    building_ids[i],
-                    days[i],
-                    start_times[i],
-                    end_times[i],
-                ]):
-                    raise ValueError("Please complete all fields.")
+            with transaction.atomic():
+                for i in range(len(subject_names)):
 
-                building = Building.objects.get(id=int(building_ids[i]))
-                room = Room.objects.get(id=int(room_ids[i]), building=building)
+                    if not all([
+                        subject_names[i].strip(),
+                        subject_codes[i].strip(),
+                        room_names[i].strip(),
+                        building_ids[i],
+                        days[i],
+                        start_times[i],
+                        end_times[i],
+                    ]):
+                        raise ValueError("Please complete all fields.")
 
-                start_time = datetime.strptime(
-                    start_times[i].strip(), '%H:%M'
-                ).time()
-                end_time = datetime.strptime(
-                    end_times[i].strip(), '%H:%M'
-                ).time()
+                    building = Building.objects.get(id=int(building_ids[i]))
 
-                if end_time <= start_time:
-                    raise ValueError(
-                        f"Invalid time for {subject_names[i]}. "
-                        "Start time must be earlier than end time."
+                    room, created = Room.objects.get_or_create(
+                        building=building,
+                        room_number=room_names[i].strip()
                     )
 
-                day_value = days[i].strip()
+                    start_time = datetime.strptime(
+                        start_times[i].strip(), '%H:%M'
+                    ).time()
 
-                # Check conflicts with existing schedules for this user
-                conflict = Schedule.objects.filter(
-                    user=request.user,
-                    day_of_week=day_value,
-                    start_time__lt=end_time,
-                    end_time__gt=start_time,
-                ).exists()
+                    end_time = datetime.strptime(
+                        end_times[i].strip(), '%H:%M'
+                    ).time()
 
-                if conflict:
-                    raise ValueError(
-                        f"{subject_names[i]} conflicts with an existing schedule."
-                    )
-
-                # Check conflicts with other schedules in the same submission
-                for other in new_schedules:
-                    if (
-                        other['day_of_week'] == day_value
-                        and other['start_time'] < end_time
-                        and other['end_time'] > start_time
-                    ):
+                    if end_time <= start_time:
                         raise ValueError(
-                            f"{subject_names[i]} conflicts with another "
-                            "submitted schedule."
+                            f"Invalid time for {subject_names[i]}. "
+                            "Start time must be earlier than end time."
                         )
 
-                new_schedules.append({
-                    'subject_name': subject_names[i].strip(),
-                    'subject_code': subject_codes[i].strip(),
-                    'room': room,
-                    'day_of_week': day_value,
-                    'start_time': start_time,
-                    'end_time': end_time,
-                })
+                    day_value = days[i].strip()
 
-            with transaction.atomic():
+                    conflict = Schedule.objects.filter(
+                        user=request.user,
+                        day_of_week=day_value,
+                        start_time__lt=end_time,
+                        end_time__gt=start_time,
+                    ).exists()
+
+                    if conflict:
+                        raise ValueError(
+                            f"{subject_names[i]} conflicts with an existing schedule."
+                        )
+
+                    for other in new_schedules:
+                        if (
+                            other['day_of_week'] == day_value
+                            and other['start_time'] < end_time
+                            and other['end_time'] > start_time
+                        ):
+                            raise ValueError(
+                                f"{subject_names[i]} conflicts with another "
+                                "submitted schedule."
+                            )
+
+                    new_schedules.append({
+                        'subject_name': subject_names[i].strip(),
+                        'subject_code': subject_codes[i].strip(),
+                        'room': room,
+                        'day_of_week': day_value,
+                        'start_time': start_time,
+                        'end_time': end_time,
+                    })
+
                 for schedule in new_schedules:
                     Schedule.objects.create(
                         user=request.user,
@@ -132,10 +137,9 @@ def create_schedule(request):
             ValidationError,
             IntegrityError,
             Building.DoesNotExist,
-            Room.DoesNotExist,
         ) as error:
-            if isinstance(error, (Building.DoesNotExist, Room.DoesNotExist)):
-                messages.error(request, "Invalid building or room selected.")
+            if isinstance(error, Building.DoesNotExist):
+                messages.error(request, "Invalid building selected.")
             elif isinstance(error, IntegrityError):
                 messages.error(
                     request,
@@ -150,17 +154,11 @@ def create_schedule(request):
 
     buildings = Building.objects.all().order_by('building_name')
 
-    rooms = Room.objects.select_related('building').all().order_by(
-        'building__building_name',
-        'room_number',
-    )
-
     return render(
         request,
         'schedules/create_schedule.html',
         {
             'schedules': schedules,
             'buildings': buildings,
-            'rooms': rooms,
         },
     )

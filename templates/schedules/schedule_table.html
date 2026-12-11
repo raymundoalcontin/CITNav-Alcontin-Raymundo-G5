@@ -14,6 +14,7 @@
                 <th>Day</th>
                 <th>Start Time</th>
                 <th>End Time</th>
+                <th>Route</th>
             </tr>
         </thead>
 
@@ -27,6 +28,12 @@
                 <td class="col-day">{{ schedule.get_day_of_week_display }}</td>
                 <td class="col-time">{{ schedule.start_time|time:"h:i A" }}</td>
                 <td class="col-time">{{ schedule.end_time|time:"h:i A" }}</td>
+
+                <td>
+                    <a href="{% url 'schedule_route' schedule.id %}" class="route-button">
+                    View Route
+                </a>
+                </td>
             </tr>
             {% endfor %}
         </tbody>

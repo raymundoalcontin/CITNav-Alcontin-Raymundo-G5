@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% load static %}
 
@@ -26,7 +27,7 @@
 
     <h2>Create Your Schedule</h2>
     <p>Add your class information below.</p>
-    
+
     {% if messages %}
     <div class="messages">
         {% for message in messages %}
@@ -78,17 +79,13 @@
 
                     <div>
                         <label>Room</label>
-
-                        <select name="room" class="room-select" required disabled>
-                            <option value="">Select Building First</option>
-
-                            {% for room in rooms %}
-                                <option value="{{ room.id }}"
-                                        data-building="{{ room.building_id }}">
-                                    {{ room.room_number }}
-                                </option>
-                            {% endfor %}
-                        </select>
+                        <input
+                            type="text"
+                            name="room"
+                            class="room-input"
+                            placeholder="Enter room number or name"
+                            required
+                        >
                     </div>
 
                 </div>
@@ -106,10 +103,10 @@
                 </select>
 
                 <label>Start Time</label>
-                <input type="time" name="start_time" step="60"  required>
+                <input type="time" name="start_time" step="60" required>
 
                 <label>End Time</label>
-                <input type="time" name="end_time" step="60"  required>
+                <input type="time" name="end_time" step="60" required>
 
             </div>
 
@@ -131,40 +128,6 @@
     const scheduleForms = document.getElementById('schedule-forms');
     const addButton = document.getElementById('add-schedule');
 
-    function setupBuildingRoomDropdown(scheduleForm) {
-
-        const buildingSelect = scheduleForm.querySelector('.building-select');
-        const roomSelect = scheduleForm.querySelector('.room-select');
-
-        function filterRooms() {
-
-            const selectedBuilding = buildingSelect.value;
-
-            roomSelect.value = '';
-            roomSelect.disabled = !selectedBuilding;
-
-            roomSelect.options[0].text = selectedBuilding
-                ? 'Select Room'
-                : 'Select Building First';
-
-            const roomOptions = roomSelect.querySelectorAll(
-                'option[data-building]'
-            );
-
-            roomOptions.forEach(option => {
-                option.hidden = option.dataset.building !== selectedBuilding;
-            });
-        }
-
-        buildingSelect.addEventListener('change', filterRooms);
-
-        filterRooms();
-    }
-
-    document.querySelectorAll('.schedule-form').forEach(form => {
-        setupBuildingRoomDropdown(form);
-    });
-
     addButton.addEventListener('click', function () {
 
         const originalForm = document.querySelector('.schedule-form');
@@ -183,13 +146,7 @@
             select.selectedIndex = 0;
         });
 
-        const roomSelect = newForm.querySelector('.room-select');
-        roomSelect.disabled = true;
-        roomSelect.options[0].text = 'Select Building First';
-
         scheduleForms.appendChild(newForm);
-
-        setupBuildingRoomDropdown(newForm);
 
     });
 </script>

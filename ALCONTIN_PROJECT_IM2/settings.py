@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     "dashboard",
     "userProfile",
     "schedules",
+    "map",
     "rest_framework",
 ]
 
