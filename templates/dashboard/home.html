@@ -5,7 +5,7 @@
 {% block title %}Dashboard | CampusConnect{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/dashboard/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/dashboard/home.css' %}?v=1">
 {% endblock %}
 
 {% block content %}
@@ -35,8 +35,8 @@
         </div>
 
         <div class="dashboard-card">
-            <span class="card-label">Members</span>
-            <h3>{{ member_count }}</h3>
+            <span class="card-label">Schedules</span>
+            <h3>{{ schedule_count }}</h3>
         </div>
 
         <div class="dashboard-card">
@@ -55,6 +55,17 @@
     <a href="{% url 'schedule_list' %}" class="schedule-button">
     View Schedule
     </a>
+   
+    </div>
+    <div class="schedule-section">
+        <div>
+            <h3>Campus Map</h3>
+            <p>Explore campus buildings and find your way around.</p>
+        </div>
+    
+        <a href="{% url 'campus_map_guest' %}" class="schedule-button">
+            View Map
+        </a>
     </div>
 
 

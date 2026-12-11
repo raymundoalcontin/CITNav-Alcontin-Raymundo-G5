@@ -1,28 +1,37 @@
 
 /* PROFILE PAGE */
+
 .profile-page {
     max-width: 1100px;
     margin: 35px auto;
     padding: 0 20px;
     color: #263445;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
+
+/* HEADER */
 
 .profile-header {
     margin-bottom: 25px;
 }
 
 .profile-header h2 {
-    font-size: 28px;
+    margin: 0 0 6px;
+    color: #4a101d;
+    font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+    font-size: 30px;
     font-weight: 700;
-    margin-bottom: 6px;
+    letter-spacing: -0.02em;
 }
 
 .profile-header p {
-    color: #7b8794;
     margin: 0;
+    color: #5f7186;
+    font-size: 15px;
 }
 
 /* MAIN LAYOUT */
+
 .profile-layout {
     display: grid;
     grid-template-columns: 300px 1fr;
@@ -32,14 +41,30 @@
 
 .profile-card,
 .info-card {
-    background: #fff;
-    border-radius: 14px;
+    position: relative;
     padding: 28px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
-    border: 1px solid #edf0f4;
+    background: #ffffff;
+    border: 1px solid #dbe4ec;
+    border-radius: 12px;
+    box-shadow: 0 14px 28px -22px rgba(74, 16, 29, 0.3);
+    overflow: hidden;
+}
+
+/* MAROON ACCENT */
+
+.profile-card::before,
+.info-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: #4a101d;
 }
 
 /* PROFILE CARD */
+
 .profile-card {
     text-align: center;
 }
@@ -47,66 +72,73 @@
 .profile-picture {
     width: 135px;
     height: 135px;
+    margin-bottom: 15px;
+    border: 5px solid #f5e9eb;
     border-radius: 50%;
     object-fit: cover;
-    border: 5px solid #eef3ff;
-    margin-bottom: 15px;
 }
 
 .profile-card h3 {
+    margin: 0 0 5px;
+    color: #4a101d;
     font-size: 21px;
     font-weight: 700;
-    margin-bottom: 5px;
 }
 
 .profile-email {
-    color: #7b8794;
+    color: #718096;
     font-size: 14px;
-    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 
 .role-badge {
     display: inline-block;
     margin-top: 12px;
     padding: 6px 15px;
+    background: #f5e9eb;
+    color: #4a101d;
+    border: 1px solid #f0b429;
     border-radius: 20px;
-    background: #eaf1ff;
-    color: #315fbd;
     font-size: 13px;
     font-weight: 600;
 }
 
 .profile-card hr {
-    border: 0;
-    border-top: 1px solid #edf0f4;
     margin: 22px 0;
+    border: 0;
+    border-top: 1px solid #dbe4ec;
 }
 
+/* STUDENT DETAILS */
+
 .student-detail {
-    text-align: left;
     margin-bottom: 17px;
+    text-align: left;
 }
 
 .student-detail small,
 .info-item small {
     display: block;
-    color: #8994a2;
     margin-bottom: 6px;
+    color: #8290a3;
+    font-size: 12px;
 }
 
 .student-detail strong,
 .info-item strong {
+    color: #263445;
     font-size: 14px;
     font-weight: 600;
     overflow-wrap: anywhere;
 }
 
 /* ACCOUNT INFORMATION */
+
 .section-title {
-    font-size: 19px;
+    margin: 0 0 22px;
+    color: #4a101d;
+    font-size: 20px;
     font-weight: 700;
-    margin-bottom: 22px;
-    color: #263445;
 }
 
 .info-grid {
@@ -117,7 +149,7 @@
 
 .info-item {
     padding-bottom: 15px;
-    border-bottom: 1px solid #edf0f4;
+    border-bottom: 1px solid #dbe4ec;
 }
 
 .info-item strong {
@@ -125,9 +157,11 @@
 }
 
 /* BUTTONS */
+
 .profile-actions,
 .form-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     margin-top: 28px;
 }
@@ -135,41 +169,62 @@
 .profile-actions button,
 .profile-actions a,
 .form-actions button {
+    display: inline-block;
+    padding: 11px 20px;
     border-radius: 8px;
-    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 14px;
     font-weight: 600;
-    cursor: pointer;
     text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
 }
 
-.edit-button {
-    background: #315fbd;
-    color: white;
+.edit-button,
+.save-button {
+    background: #4a101d;
+    color: #ffffff;
     border: none;
+    box-shadow: inset 0 -3px 0 #f0b429;
 }
 
-.edit-button:hover {
-    background: #244b99;
+.edit-button:hover,
+.save-button:hover {
+    background: #320b14;
 }
 
 .back-button,
 .cancel-button {
-    background: #edf0f4;
-    color: #445064;
-    border: none;
+    background: #f3f7fa;
+    color: #4a101d;
+    border: 1px solid #d5dee8;
 }
 
 .back-button:hover,
 .cancel-button:hover {
-    background: #dfe4eb;
+    background: #f5e9eb;
+}
+
+.profile-actions button:active,
+.profile-actions a:active,
+.form-actions button:active {
+    transform: scale(0.98);
+}
+
+.profile-actions button:focus-visible,
+.profile-actions a:focus-visible,
+.form-actions button:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 3px;
 }
 
 /* EDIT FORM */
+
 .edit-description {
-    color: #8994a2;
-    font-size: 14px;
     margin-top: -12px;
     margin-bottom: 25px;
+    color: #5f7186;
+    font-size: 14px;
 }
 
 .form-group {
@@ -178,53 +233,81 @@
 
 .form-group label {
     display: block;
+    margin-bottom: 7px;
+    color: #4a101d;
     font-size: 14px;
     font-weight: 600;
-    margin-bottom: 7px;
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
     width: 100%;
-    padding: 11px 13px;
-    border: 1px solid #dce2e9;
+    padding: 12px 14px;
+    background: #f3f7fa;
+    border: 1px solid #d5dee8;
     border-radius: 8px;
-    font-size: 14px;
-    background: #fff;
+    color: #263445;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    outline: none;
-    border-color: #315fbd;
-    box-shadow: 0 0 0 3px rgba(49, 95, 189, 0.1);
+    background: #ffffff;
+    border-color: #4a101d;
+    box-shadow: 0 0 0 4px rgba(74, 16, 29, 0.1);
 }
 
 .field-error {
-    color: #dc3545;
-    font-size: 13px;
     margin-top: 5px;
-}
-
-.save-button {
-    background: #198754;
-    color: white;
-    border: none;
-}
-
-.save-button:hover {
-    background: #146c43;
+    color: #b3261e;
+    font-size: 13px;
 }
 
 /* RESPONSIVE DESIGN */
+
 @media (max-width: 750px) {
+    .profile-page {
+        margin: 22px auto;
+        padding: 0 15px;
+    }
+
     .profile-layout {
         grid-template-columns: 1fr;
+        gap: 18px;
     }
 
     .info-grid {
         grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .profile-header h2 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-card,
+    .info-card {
+        padding: 22px;
+    }
+
+    .profile-actions,
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .profile-actions button,
+    .profile-actions a,
+    .form-actions button {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
     }
 }

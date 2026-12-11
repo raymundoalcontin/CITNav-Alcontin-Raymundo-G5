@@ -5,21 +5,91 @@
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: #eef3f7;
+    color: #4a101d;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
 }
 
+/* NAVBAR: maroon with a yellow edge */
+
 nav {
-    padding: 15px 25px;
+    padding: 14px 25px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #f4f4f4;
+    gap: 16px;
+    background-color: #4a101d;
+    background-image:
+        repeating-radial-gradient(circle at 100% 0%, transparent 0 16px, rgba(255, 255, 255, 0.07) 16px 17px);
+    border-bottom: 4px solid #f0b429;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
 }
 
 nav form {
     margin: 0;
 }
 
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+nav a:hover {
+    border-bottom-color: #f0b429;
+}
+
+/* when logged out, the two links sit together on the right */
+
+nav a + a {
+    margin-left: 18px;
+}
+
+nav button {
+    padding: 8px 18px;
+    background: transparent;
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+nav button:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #4a101d;
+}
+
+nav a:focus-visible,
+nav button:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 3px;
+}
+
+/* MAIN */
+
 main {
     padding: 25px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    nav {
+        padding: 12px 16px;
+    }
+
+    main {
+        padding: 16px;
+    }
 }

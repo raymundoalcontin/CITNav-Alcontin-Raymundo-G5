@@ -1,22 +1,115 @@
+/* SCHEDULES LIST PAGE */
+
+.schedule-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.schedule-container > h2 {
+    margin: 18px 0 6px;
+    color: #4a101d;
+    font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.schedule-container > p {
+    margin: 0;
+    color: #5f7186;
+    font-size: 15px;
+}
+
+/* BACK BUTTON */
+
+.back-button {
+    display: inline-block;
+    padding: 6px 0;
+    color: #4a101d;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #f0b429;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.back-button:hover {
+    text-decoration-color: #4a101d;
+}
+
+/* DAY BLOCKS */
+
+.weekly-schedules {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 28px;
+}
+
+.schedule-day {
+    background: #ffffff;
+    border: 1px solid #dbe4ec;
+    border-radius: 12px;
+    box-shadow: 0 14px 28px -22px rgba(74, 16, 29, 0.5);
+    overflow: hidden;
+}
+
+/* maroon band with contour lines, contained inside each day */
+.day-heading {
+    margin: 0;
+    padding: 16px 22px;
+    background-color: #4a101d;
+    background-image:
+        repeating-radial-gradient(circle at 100% 0%, transparent 0 16px, rgba(255, 255, 255, 0.09) 16px 17px);
+    border-bottom: 4px solid #f0b429;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* the table sits flush inside the day block (no double border) */
+.schedule-table-wrapper {
+    padding: 0;
+}
+
+.schedule-table-wrapper .table-container {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.schedule-table-wrapper .empty-message {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* CREATE SCHEDULE BUTTON */
+
 .create-schedule-button {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-top: 20px;
-    padding: 11px 20px;
-    background: #2563eb;
+    margin-top: 24px;
+    padding: 12px 22px;
+    background: #4a101d;
     color: #ffffff;
     text-decoration: none;
     border-radius: 8px;
+    box-shadow: inset 0 -3px 0 #f0b429;
     font-size: 14px;
     font-weight: 600;
-    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
-    transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+    transition: background 0.2s, transform 0.1s;
 }
 
 .create-schedule-button:hover {
-    background: #1d4ed8;
-    box-shadow: 0 4px 8px rgba(29, 78, 216, 0.25);
+    background: #732b3b;
 }
 
 .create-schedule-button:active {
@@ -24,42 +117,32 @@
 }
 
 .create-schedule-button .btn-icon {
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1;
     font-weight: 700;
+    color: #f0b429;
 }
 
+.create-schedule-button:focus-visible,
+.back-button:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 600px) {
+    .schedule-container {
+        padding: 0 14px;
+    }
+
+    .schedule-container > h2 {
+        font-size: 28px;
+    }
+
     .create-schedule-button {
         display: flex;
         justify-content: center;
         width: 100%;
-        box-sizing: border-box;
     }
-}
-.weekly-schedules {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-    margin-top: 25px;
-}
-
-.schedule-day {
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.day-heading {
-    background: #142F52;
-    color: white;
-    padding: 15px 20px;
-    margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-}
-
-.schedule-table-wrapper {
-    padding: 15px;
 }

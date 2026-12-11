@@ -1,10 +1,13 @@
+
+/* SCHEDULE TABLE (reusable partial) */
+
 .table-container {
     width: 100%;
     overflow-x: auto;
     background: #ffffff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #dbe4ec;
     border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 14px 28px -22px rgba(74, 16, 29, 0.5);
     margin: 16px 0 24px;
 }
 
@@ -12,70 +15,98 @@
     width: 100%;
     min-width: 720px;
     border-collapse: collapse;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 .table-container th,
 .table-container td {
     padding: 14px 18px;
     text-align: left;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e3eaf0;
     font-size: 14px;
     white-space: nowrap;
     vertical-align: middle;
 }
 
 .table-container th {
-    background: #f9fafb;
-    font-weight: 600;
-    color: #1f2937;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    border-bottom: 1px solid #d1d5db;
+    background: #f5e9eb;
+    color: #4a101d;
+    font-size: 13px;
+    font-weight: 700;
+    border-bottom: 2px solid #4a101d;
 }
+
+/* COLUMNS */
 
 .table-container td.col-subject {
     font-weight: 600;
-    color: #111827;
+    color: #4a101d;
 }
 
 .table-container td.col-code {
-    font-weight: 500;
-    color: #1d4ed8;
+    font-weight: 600;
+    color: #6b2938;
 }
 
 .table-container td.col-building,
 .table-container td.col-room {
-    color: #374151;
+    color: #3d5169;
 }
 
 .table-container td.col-day {
     font-weight: 500;
-    color: #1f2937;
+    color: #4a101d;
 }
 
 .table-container td.col-time {
-    color: #4b5563;
+    color: #5f7186;
 }
+
+/* ROWS */
 
 .table-container tbody tr:last-child td {
     border-bottom: none;
 }
 
 .table-container tbody tr:hover {
-    background: #f8fafc;
+    background: #fcf6f7;
 }
+
+/* ROUTE BUTTON */
+
+.route-button {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #4a101d;
+    color: #ffffff;
+    border-radius: 7px;
+    box-shadow: inset 0 -2px 0 #f0b429;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.route-button:hover {
+    background: #320b14;
+}
+
+.route-button:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 2px;
+}
+
+/* EMPTY STATE */
 
 .empty-message {
     background: #ffffff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #dbe4ec;
     border-radius: 12px;
     padding: 32px 24px;
     text-align: center;
-    color: #6b7280;
+    color: #5f7186;
     font-size: 15px;
     margin: 16px 0 24px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 @media (max-width: 600px) {

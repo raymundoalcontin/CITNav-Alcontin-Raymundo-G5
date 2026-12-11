@@ -4,6 +4,20 @@ from django.contrib.auth.mixins import (
 )
 from django.views.generic import TemplateView
 from accounts.models import CustomUser
+from schedules.models import Schedule
+
+
+def dashboard(request):
+    schedule_count = Schedule.objects.filter(
+        user=request.user
+    ).count()
+
+    context = {
+        'schedule_count': schedule_count,
+        # Keep your other existing context variables here
+    }
+
+    return render(request, 'dashboard/home.html', context)
 
 
 class AdminPanelView(LoginRequiredMixin,
@@ -25,6 +39,9 @@ class DashboardView(LoginRequiredMixin, TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         user = self.request.user
+        context["schedule_count"] = Schedule.objects.filter(
+        user=user
+    ).count()
 
         context["member_count"] = CustomUser.objects.count()
         context["is_admin"] = (

@@ -1,36 +1,94 @@
+
+/* CREATE SCHEDULE PAGE */
+
 .schedule-container {
     max-width: 1000px;
     margin: 30px auto;
-    padding: 25px;
+    padding: 0 20px;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
+
+/* BACK LINK */
 
 .back-button {
     display: inline-block;
-    margin-bottom: 20px;
-    text-decoration: none;
-    color: #2563eb;
-    font-weight: 500;
+    margin-bottom: 14px;
+    padding: 6px 0;
+    color: #10294a;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #f0b429;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
 }
 
 .back-button:hover {
-    text-decoration: underline;
+    text-decoration-color: #10294a;
 }
 
-.schedule-container h2 {
-    margin-bottom: 10px;
-    color: #1f2937;
+/* HEADINGS */
+
+.schedule-container > h2 {
+    margin: 0 0 6px;
+    color: #10294a;
+    font-family: "Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
 }
 
-.schedule-container p {
-    color: #6b7280;
-    margin-bottom: 20px;
+.schedule-container > p {
+    margin: 0 0 20px;
+    color: #5f7186;
+    font-size: 15px;
 }
 
 .schedule-container hr {
     border: none;
-    border-top: 1px solid #e5e7eb;
-    margin: 30px 0;
+    border-top: 2px solid #10294a;
+    margin: 36px 0 28px;
 }
+
+/* existing schedules table sits in its own wrapper */
+.schedule-table-wrapper {
+    margin-bottom: 8px;
+}
+
+/* MESSAGES */
+
+.messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.alert {
+    padding: 12px 16px;
+    background: #eef3f7;
+    border: 1px solid #dbe4ec;
+    border-left: 5px solid #10294a;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.alert-success {
+    background: #eaf6ee;
+    border-color: #bfe0c9;
+    border-left-color: #2e8b57;
+}
+
+.alert-error,
+.alert-danger {
+    background: #fcecea;
+    border-color: #f2c4c0;
+    border-left-color: #b3261e;
+}
+
+/* FORM CARDS */
 
 #schedule-forms {
     display: flex;
@@ -39,92 +97,116 @@
 }
 
 .schedule-form {
+    position: relative;
+    padding: 24px 26px 26px 32px;
     background: #ffffff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #dbe4ec;
     border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 14px 28px -22px rgba(16, 41, 74, 0.5);
+    overflow: hidden;
+}
+
+/* navy strip on the left edge, same as the dashboard cards */
+.schedule-form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 5px;
+    background: #10294a;
 }
 
 .schedule-form h3 {
-    margin: 0 0 20px;
-    color: #374151;
-    font-size: 18px;
+    margin: 0 0 8px;
+    color: #10294a;
+    font-size: 19px;
 }
 
 .schedule-form label {
     display: block;
-    margin: 12px 0 6px;
+    margin: 14px 0 6px;
+    color: #10294a;
+    font-size: 14px;
     font-weight: 600;
-    color: #374151;
 }
 
 .schedule-form input,
 .schedule-form select {
     width: 100%;
-    box-sizing: border-box;
-    padding: 10px 12px;
-    border: 1px solid #d1d5db;
+    padding: 12px 14px;
+    background: #f3f7fa;
+    border: 1px solid #d5dee8;
     border-radius: 8px;
-    background: #ffffff;
-    font-size: 14px;
-    color: #374151;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    color: #10294a;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
 .schedule-form input:focus,
 .schedule-form select:focus {
-    outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: #ffffff;
+    border-color: #10294a;
+    box-shadow: 0 0 0 4px rgba(16, 41, 74, 0.1);
 }
 
 .schedule-form select:disabled {
-    background: #f3f4f6;
-    color: #9ca3af;
+    background: #e9eef3;
+    color: #8a9bb0;
     cursor: not-allowed;
+}
+
+.schedule-form select,
+.schedule-form input[type="time"] {
+    cursor: pointer;
 }
 
 .schedule-entry {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 15px;
+    gap: 16px;
 }
 
-.schedule-form input[type="time"] {
-    cursor: pointer;
-}
+/* BUTTONS */
 
 #add-schedule,
 .schedule-container form button[type="submit"] {
-    padding: 11px 18px;
-    border: none;
+    margin-top: 22px;
+    padding: 12px 22px;
     border-radius: 8px;
+    font-family: inherit;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s, transform 0.1s;
+    transition: background 0.2s, color 0.2s, transform 0.1s;
 }
 
+/* secondary: outlined */
 #add-schedule {
-    margin-top: 20px;
     margin-right: 10px;
-    background: #e5e7eb;
-    color: #374151;
+    background: transparent;
+    color: #10294a;
+    border: 1.5px solid #10294a;
 }
 
 #add-schedule:hover {
-    background: #d1d5db;
-}
-
-.schedule-container form button[type="submit"] {
-    margin-top: 20px;
-    background: #2563eb;
+    background: #10294a;
     color: #ffffff;
 }
 
+/* primary: navy with yellow underline */
+.schedule-container form button[type="submit"] {
+    background: #10294a;
+    color: #ffffff;
+    border: none;
+    box-shadow: inset 0 -3px 0 #f0b429;
+}
+
 .schedule-container form button[type="submit"]:hover {
-    background: #1d4ed8;
+    background: #2b4a73;
 }
 
 #add-schedule:active,
@@ -132,14 +214,27 @@
     transform: scale(0.98);
 }
 
+#add-schedule:focus-visible,
+.schedule-container form button[type="submit"]:focus-visible,
+.back-button:focus-visible {
+    outline: 3px solid #f0b429;
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE */
+
 @media (max-width: 600px) {
     .schedule-container {
-        padding: 15px;
-        margin: 15px auto;
+        padding: 0 14px;
+        margin: 16px auto;
+    }
+
+    .schedule-container > h2 {
+        font-size: 26px;
     }
 
     .schedule-form {
-        padding: 18px;
+        padding: 20px 18px 22px 24px;
     }
 
     .schedule-entry {
